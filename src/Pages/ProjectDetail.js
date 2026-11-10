@@ -17,10 +17,10 @@ function ProjectDetail(props) {
   return (
     <>
       <Navbar />
-      <Banner name={name} description={description} link={link} github={github} image={gallery[0]} />
+      <Banner name={name} description={description} link={link} github={github} />
       <Technologies technologies={technologies} />
       <Gallery gallery={gallery} />
-      <div className='detail-section' />
+      <div className='detail-spacer' />
     </>
   )
 }

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Link as ScrollLink } from 'react-scroll'
-import { X, List } from '@phosphor-icons/react'
+import { X } from '@phosphor-icons/react'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import mainLogo from '../Assets/Images/logo.png'
 
@@ -16,7 +16,7 @@ function LangSwitch() {
         onClick={() => setLang('fr')}
         aria-pressed={lang === 'fr'}
       >
-        fr
+        FR
       </button>
       <button
         type='button'
@@ -24,7 +24,7 @@ function LangSwitch() {
         onClick={() => setLang('en')}
         aria-pressed={lang === 'en'}
       >
-        en
+        EN
       </button>
     </div>
   )
@@ -55,54 +55,35 @@ function Navbar() {
 
   return (
     <>
-      <header className='masthead'>
-        <nav className='container masthead-inner' aria-label={t.nav.menu}>
-          <div className='masthead-side left'>
-            <LangSwitch />
-          </div>
-
-          <a href='/' className='masthead-brand' aria-label='Yannis Alouache, accueil'>
-            <img className='nav-logo' alt='' src={mainLogo} />
+      <header className='nav-shell'>
+        <nav className='container nav'>
+          <a href='/' className='nav-brand'>
+            <img className='nav-logo' alt='Logo Yannis Alouache' src={mainLogo} />
             Yannis Alouache
           </a>
 
-          <div className='masthead-side right'>
-            <a
-              className='masthead-link'
-              href='https://github.com/Yannis-Alouache'
-              target='_blank'
-              rel='noreferrer'
-            >
-              GitHub
-            </a>
-            <button
-              type='button'
-              className='masthead-burger'
-              onClick={() => setOpen(true)}
-              aria-label={t.nav.openMenu}
-            >
-              <List size={20} weight='bold' />
-            </button>
-          </div>
-        </nav>
-
-        {isHome && (
-          <div className='container masthead-nav'>
-            {navItems.map(item => (
-              <ScrollLink key={item.to} className='masthead-link' to={item.to} activeClass='active' {...scrollProps}>
+          <div className='nav-links'>
+            {isHome && navItems.map(item => (
+              <ScrollLink key={item.to} className='nav-link' to={item.to} activeClass='active' {...scrollProps}>
                 {item.label}
               </ScrollLink>
             ))}
-            <ScrollLink className='btn btn-ghost btn-sm' to='contact' {...scrollProps}>
-              {t.nav.contactCta}
-            </ScrollLink>
+            {!isHome && <a className='nav-link' href='/'>{t.nav.home}</a>}
+            <a className='nav-link' href='https://github.com/Yannis-Alouache' target='_blank' rel='noreferrer'>
+              GitHub
+            </a>
+            {isHome && (
+              <ScrollLink className='btn btn-primary btn-sm nav-cta' to='contact' {...scrollProps}>
+                {t.nav.contactCta}
+              </ScrollLink>
+            )}
+            <LangSwitch />
           </div>
-        )}
-        {!isHome && (
-          <div className='container masthead-nav'>
-            <a className='masthead-link' href='/'>{t.nav.home}</a>
-          </div>
-        )}
+
+          <button className='nav-burger' onClick={() => setOpen(true)} aria-label={t.nav.openMenu}>
+            <span /><span /><span />
+          </button>
+        </nav>
       </header>
 
       {open && (
@@ -110,7 +91,10 @@ function Navbar() {
           <div className='drawer-backdrop' onClick={() => setOpen(false)} />
           <div className='mobile-drawer' role='dialog' aria-label={t.nav.navDialog}>
             <div className='mobile-head'>
-              <span className='nav-brand'>Yannis Alouache</span>
+              <span className='nav-brand'>
+                <img className='nav-logo' alt='' src={mainLogo} />
+                {t.nav.menu}
+              </span>
               <button className='mobile-close' onClick={() => setOpen(false)} aria-label={t.nav.closeMenu}>
                 <X size={20} weight='bold' />
               </button>

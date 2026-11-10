@@ -10,21 +10,25 @@ function AiWorkflow() {
     <section className='section' id='ia'>
       <div className='container'>
         <div className='section-head'>
-          <h2>{t.ai.title}</h2>
+          <h2 className='section-title'>{t.ai.title}</h2>
           <p className='section-sub'>{t.ai.sub}</p>
         </div>
 
-        <ol className='ai-steps'>
+        <div className='ai-rail'>
           {t.ai.steps.map((step, index) => (
-            <Reveal key={step.title} delay={index * 60} as='li' className='ai-step'>
-              <span className='ai-step-num num' aria-hidden='true' />
-              <h3 className='ai-step-title'>{step.title}</h3>
-              <p className='ai-step-desc'>{step.desc}</p>
+            <Reveal key={step.title} delay={index * 90}>
+              <div className='ai-step'>
+                <span className='ai-step-num'>{index + 1}</span>
+                <div>
+                  <h3 className='ai-step-title'>{step.title}</h3>
+                  <p className='ai-step-desc'>{step.desc}</p>
+                </div>
+              </div>
             </Reveal>
           ))}
-        </ol>
+        </div>
 
-        <Reveal delay={80}>
+        <Reveal delay={120}>
           <p className='ai-note'>
             <ShieldCheck size={20} weight='duotone' className='ai-note-icon' />
             <span>

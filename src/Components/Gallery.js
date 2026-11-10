@@ -8,15 +8,14 @@ function Gallery({ gallery }) {
   const images = gallery.map(item => require('../Assets/Images/' + item))
 
   return (
-    <section className='container detail-section'>
-      <h2 className='detail-h2'>{t.detail.gallery}</h2>
+    <div className='container detail-section'>
+      <h2 className='section-title'>{t.detail.gallery}</h2>
       <div className='gallery-grid'>
         {gallery.map((item, index) => (
           <img
             key={item}
             src={images[index]}
             alt={`${t.detail.preview} ${index + 1}`}
-            data-kind='product'
             loading='lazy'
             onClick={() => setViewer({ open: true, index })}
           />
@@ -29,11 +28,11 @@ function Gallery({ gallery }) {
           currentIndex={viewer.index}
           disableScroll={true}
           closeOnClickOutside={true}
-          backgroundStyle={{ zIndex: 400 }}
+          backgroundStyle={{ zIndex: 100 }}
           onClose={() => setViewer({ open: false, index: 0 })}
         />
       )}
-    </section>
+    </div>
   )
 }
 

@@ -1,39 +1,33 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { ArrowLeft, ArrowUpRight } from '@phosphor-icons/react'
 import { useLanguage } from '../i18n/LanguageContext.js'
 
-function Banner({ name, description, link, github, image }) {
+function Banner({ name, description, link, github }) {
   const { t } = useLanguage()
 
   return (
-    <section className='detail-hero proof'>
-      <div className='container detail-grid'>
-        <div className='detail-intro'>
-          <Link to='/' className='back-link'>
-            {t.detail.back}
-          </Link>
-          <h1 className='detail-title'>{name}</h1>
-          <p className='detail-desc'>{t.details[name] ?? description}</p>
-          <div className='detail-actions'>
-            {link ? (
-              <a className='btn btn-primary' href={link} target='_blank' rel='noreferrer'>
-                {t.detail.visit}
-              </a>
-            ) : (
-              <span className='project-badge'>{t.detail.notHosted}</span>
-            )}
-            {github && (
-              <a className='btn btn-ghost' href={github} target='_blank' rel='noreferrer'>
-                {t.detail.viewGithub}
-              </a>
-            )}
-          </div>
+    <section className='detail-hero'>
+      <div className='container'>
+        <Link to='/' className='back-link'>
+          <ArrowLeft size={15} weight='bold' /> {t.detail.back}
+        </Link>
+        <h1 className='detail-title'>{name}</h1>
+        <p className='detail-desc'>{t.details[name] ?? description}</p>
+        <div className='detail-actions'>
+          {link ? (
+            <a className='btn btn-primary' href={link} target='_blank' rel='noreferrer'>
+              {t.detail.visit} <span className='arrow'><ArrowUpRight size={16} weight='bold' /></span>
+            </a>
+          ) : (
+            <span className='tag'>{t.detail.notHosted}</span>
+          )}
+          {github && (
+            <a className='btn btn-ghost' href={github} target='_blank' rel='noreferrer'>
+              {t.detail.viewGithub} <span className='arrow'><ArrowUpRight size={16} weight='bold' /></span>
+            </a>
+          )}
         </div>
-        {image && (
-          <div className='detail-media'>
-            <img alt={name} src={require('../Assets/Images/' + image)} data-kind='product' fetchpriority='high' />
-          </div>
-        )}
       </div>
     </section>
   )
