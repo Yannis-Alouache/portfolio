@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { EnvelopeSimple, LinkedinLogo, GithubLogo, FilePdf, ArrowRight } from '@phosphor-icons/react'
+import { EnvelopeSimple, LinkedinLogo, GithubLogo, FilePdf } from '@phosphor-icons/react'
 import Reveal from './Reveal'
 import { useLanguage } from '../i18n/LanguageContext.js'
 import resume from '../Assets/Pdf/CV.pdf'
@@ -78,84 +78,76 @@ function ContactMe() {
 
   return (
     <section className='section' id='contact'>
-      <div className='container'>
-        <div className='contact-grid'>
-          <Reveal>
-            <h2 className='section-title'>
-              {t.contact.title}
-            </h2>
-            <p className='contact-text'>{t.contact.text}</p>
+      <div className='container contact-grid'>
+        <Reveal className='contact-aside'>
+          <h2>{t.contact.title}</h2>
+          <p className='contact-text'>{t.contact.text}</p>
 
-            <a className='contact-mail' href='mailto:yannisalouache@gmail.com'>
-              <EnvelopeSimple size={17} weight='bold' /> yannisalouache@gmail.com
+          <a className='contact-mail' href='mailto:yannisalouache@gmail.com'>
+            <EnvelopeSimple size={16} weight='bold' /> yannisalouache@gmail.com
+          </a>
+
+          <div className='socials'>
+            <a
+              className='social-btn'
+              href='https://www.linkedin.com/in/yannis-alouache/'
+              target='_blank'
+              rel='noreferrer'
+              aria-label='LinkedIn'
+            >
+              <LinkedinLogo size={20} weight='duotone' />
             </a>
+            <a
+              className='social-btn'
+              href='https://github.com/Yannis-Alouache'
+              target='_blank'
+              rel='noreferrer'
+              aria-label='GitHub'
+            >
+              <GithubLogo size={20} weight='duotone' />
+            </a>
+            <a
+              className='social-btn'
+              href={resume}
+              target='_blank'
+              rel='noreferrer'
+              aria-label={t.contact.cvAria}
+            >
+              <FilePdf size={20} weight='duotone' />
+            </a>
+          </div>
+        </Reveal>
 
-            <div className='socials'>
-              <a
-                className='social-btn'
-                href='https://www.linkedin.com/in/yannis-alouache/'
-                target='_blank'
-                rel='noreferrer'
-                aria-label='LinkedIn'
-              >
-                <LinkedinLogo size={19} weight='duotone' />
-              </a>
-              <a
-                className='social-btn'
-                href='https://github.com/Yannis-Alouache'
-                target='_blank'
-                rel='noreferrer'
-                aria-label='GitHub'
-              >
-                <GithubLogo size={19} weight='duotone' />
-              </a>
-              <a
-                className='social-btn'
-                href={resume}
-                target='_blank'
-                rel='noreferrer'
-                aria-label={t.contact.cvAria}
-              >
-                <FilePdf size={19} weight='duotone' />
-              </a>
-            </div>
-          </Reveal>
-
-          <Reveal delay={110}>
-            <form ref={form} className='contact-form' onSubmit={sendEmail} noValidate>
-              {FIELDS.map(field => (
-                <div key={field.name} className={`field ${errorField === field.name ? 'error' : ''}`}>
-                  <label htmlFor={`contact-${field.name}`}>{t.contact.fields[field.name]}</label>
-                  <input id={`contact-${field.name}`} name={field.name} type={field.type || 'text'} />
-                  {errorField === field.name && status && (
-                    <span className='field-error'>{status.text}</span>
-                  )}
-                </div>
-              ))}
-
-              <div className={`field full ${errorField === 'message' ? 'error' : ''}`}>
-                <label htmlFor='contact-message'>{t.contact.fields.message}</label>
-                <textarea id='contact-message' name='message' rows={5} />
-                {errorField === 'message' && status && (
+        <Reveal delay={80}>
+          <form ref={form} className='contact-form' onSubmit={sendEmail} noValidate>
+            {FIELDS.map(field => (
+              <div key={field.name} className={`field ${errorField === field.name ? 'error' : ''}`}>
+                <label htmlFor={`contact-${field.name}`}>{t.contact.fields[field.name]}</label>
+                <input id={`contact-${field.name}`} name={field.name} type={field.type || 'text'} />
+                {errorField === field.name && status && (
                   <span className='field-error'>{status.text}</span>
                 )}
               </div>
+            ))}
 
-              <div className='form-footer'>
-                <button type='submit' className='btn btn-primary' disabled={sending}>
-                  {sending ? <span className='spinner' /> : (
-                    <>
-                      {t.contact.submit} <span className='arrow'><ArrowRight size={16} weight='bold' /></span>
-                    </>
-                  )}
-                </button>
-                {status && !errorField && (
-                  <span className={`form-status ${status.type}`}>{status.text}</span>
-                )}
-              </div>
-            </form>
-          </Reveal>
-        </div>
+            <div className={`field full ${errorField === 'message' ? 'error' : ''}`}>
+              <label htmlFor='contact-message'>{t.contact.fields.message}</label>
+              <textarea id='contact-message' name='message' rows={5} />
+              {errorField === 'message' && status && (
+                <span className='field-error'>{status.text}</span>
+              )}
+            </div>
+
+            <div className='form-footer'>
+              <button type='submit' className='btn btn-primary' disabled={sending} aria-busy={sending}>
+                {sending ? <span className='spinner' aria-hidden='true' /> : t.contact.submit}
+              </button>
+              {status && !errorField && (
+                <span className={`form-status ${status.type}`} role='status'>{status.text}</span>
+              )}
+            </div>
+          </form>
+        </Reveal>
       </div>
     </section>
   )

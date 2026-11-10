@@ -6,8 +6,8 @@ function Technologies({ technologies }) {
   const { t } = useLanguage()
 
   return (
-    <div className='container detail-section'>
-      <h2 className='section-title'>{t.detail.tech}</h2>
+    <section className='container detail-section'>
+      <h2 className='detail-h2'>{t.detail.tech}</h2>
       <div className='skill-chips'>
         {technologies.map(technologie => (
           <Skill
@@ -17,7 +17,7 @@ function Technologies({ technologies }) {
           />
         ))}
       </div>
-    </div>
+    </section>
   )
 }
 

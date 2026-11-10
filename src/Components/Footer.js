@@ -1,13 +1,18 @@
 import React from 'react'
+import avatar from '../Assets/Images/avatar.png'
 
 function Footer() {
   return (
     <footer className='footer'>
       <div className='container footer-inner'>
-        <span>© {new Date().getFullYear()} Yannis Alouache</span>
-        <span>
-          Made with <span className='footer-heart'>♥</span>
-        </span>
+        <div className='footer-sign'>
+          <img className='footer-avatar' alt='Yannis Alouache' src={avatar} />
+          <div>
+            <div className='footer-name'>Yannis Alouache</div>
+            <div className='footer-place'>Lille, France</div>
+          </div>
+        </div>
+        <span className='footer-note'>© {new Date().getFullYear()} Yannis Alouache</span>
         <div className='footer-links'>
           <a href='https://github.com/Yannis-Alouache' target='_blank' rel='noreferrer'>
             GitHub

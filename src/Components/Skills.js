@@ -19,7 +19,7 @@ const GROUPS = [
       { name: 'Java', icon: devicon('java') },
       { name: 'TypeScript', icon: devicon('typescript') },
       { name: 'Python', icon: devicon('python') },
-      { name: 'Django', icon: devicon('django') },
+      { name: 'Django', icon: devicon('django', 'plain') },
       { name: 'Express', icon: devicon('express') },
       { name: 'Laravel', icon: devicon('laravel') },
       { name: 'PHP', icon: devicon('php') },
@@ -40,7 +40,7 @@ const GROUPS = [
       { name: 'Tailwind', icon: devicon('tailwindcss') },
       { name: 'Bootstrap', icon: devicon('bootstrap') },
       { name: 'Material UI', icon: devicon('materialui') },
-      { name: 'Framer Motion', icon: 'https://cdn.worldvectorlogo.com/logos/framer-motion.svg' },
+      { name: 'Framer Motion', icon: 'https://cdn.simpleicons.org/framer' },
     ],
   },
   {
@@ -55,7 +55,7 @@ const GROUPS = [
       { name: 'Kubernetes (K9s)', icon: devicon('kubernetes') },
       { name: 'CI/CD', icon: devicon('githubactions') },
       { name: 'Datadog', icon: 'https://cdn.simpleicons.org/datadog' },
-      { name: 'Jest', icon: 'https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/jest-js-icon.png' },
+      { name: 'Jest', icon: devicon('jest', 'plain') },
       { name: 'TDD', Icon: TestTube },
     ],
   },
@@ -86,12 +86,12 @@ function Skills() {
           title={t.skills.title}
           sub={t.skills.sub}
         />
-        <div className='skills-grid'>
+        <ul className='set'>
           {GROUPS.map((group, index) => (
-            <Reveal key={group.key} delay={index * 90}>
-              <div className={`skill-group ${group.ai ? 'ai-group' : ''}`}>
-                <h3 className='skill-group-title'>
-                  <span className='icon'><group.icon size={19} weight='duotone' /></span>
+            <li key={group.key}>
+              <Reveal delay={index * 60} className='skill-row'>
+                <h3 className='skill-row-title'>
+                  <span className='icon'><group.icon size={20} weight='duotone' /></span>
                   {t.skills.groups[group.key]}
                 </h3>
                 <div className='skill-chips'>
@@ -99,10 +99,10 @@ function Skills() {
                     <Skill key={skill.name} {...skill} />
                   ))}
                 </div>
-              </div>
-            </Reveal>
+              </Reveal>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   )

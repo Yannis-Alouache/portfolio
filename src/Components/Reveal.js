@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react'
 
-function Reveal({ children, delay = 0, className = '' }) {
+function Reveal({ children, delay = 0, className = '', as: Tag = 'div' }) {
   const ref = useRef(null)
 
   useEffect(() => {
@@ -20,13 +20,13 @@ function Reveal({ children, delay = 0, className = '' }) {
   }, [])
 
   return (
-    <div
+    <Tag
       ref={ref}
       className={`reveal ${className}`}
-      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+      style={delay ? { '--reveal-delay': `${delay}ms` } : undefined}
     >
       {children}
-    </div>
+    </Tag>
   )
 }
 
