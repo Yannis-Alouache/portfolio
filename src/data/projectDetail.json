@@ -138,7 +138,7 @@
             {"name": "Tailwind", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", "id": "6"},
             {"name": "NodeMailer", "image": "https://repository-images.githubusercontent.com/1272424/d1995000-0ab7-11ea-8ed3-04a082c36b0d", "id": "7"},
             {"name": "Axios", "image": "https://cdn.icon-icons.com/icons2/2699/PNG/512/axios_logo_icon_168545.png", "id": "8"},
-            {"name": "Next.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "invert": true, "id": "9"}
+            {"name": "Next.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "id": "9"}
         ],
         "gallery": [
             "e-taxi.png",
@@ -162,7 +162,7 @@
             {"name": "Tailwind", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", "id": "4"},
             {"name": "EmailJs", "image": "https://www.emailjs.com/logo.png", "id": "5"},
             {"name": "Axios", "image": "https://cdn.icon-icons.com/icons2/2699/PNG/512/axios_logo_icon_168545.png", "id": "6"},
-            {"name": "Next.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "invert": true, "id": "7"},
+            {"name": "Next.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "id": "7"},
             {"name": "Framer Motion", "image": "https://cdn.worldvectorlogo.com/logos/framer-motion.svg", "id": "8"},
             {"name": "Sanity", "image": "https://www.sanity.io/static/images/logo_rounded_square.png", "id": "9"},
             {"name": "Slick Carousel", "image": "https://miro.medium.com/v2/resize:fit:400/1*aKWn6xdhyX7V1IupgXah4Q.png", "id": "10"}
@@ -192,7 +192,7 @@
             {"name": "Tailwind", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg", "id": "4"},
             {"name": "EmailJs", "image": "https://www.emailjs.com/logo.png", "id": "5"},
             {"name": "Axios", "image": "https://cdn.icon-icons.com/icons2/2699/PNG/512/axios_logo_icon_168545.png", "id": "6"},
-            {"name": "Next.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "invert": true, "id": "7"},
+            {"name": "Next.js", "image": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "id": "7"},
             {"name": "Framer Motion", "image": "https://cdn.worldvectorlogo.com/logos/framer-motion.svg", "id": "8"}
         ],
         "gallery": [

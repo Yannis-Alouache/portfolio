@@ -2,73 +2,157 @@
     {
         "name": "Delizo",
         "description": "SaaS de commande et paiement à table par QR code pour les restaurants.",
-        "tags": ["SaaS", "Spring Boot", "Angular"],
+        "tags": [
+            "SaaS",
+            "Spring Boot",
+            "Angular"
+        ],
         "badge": "Projet perso",
-        "image": "delizo-1.png",
-        "link": "/project/delizo"
+        "image": "delizo-1-card.webp",
+        "link": "/project/delizo",
+        "visual": {
+            "url": "delizo — commande à table",
+            "accent": "#6366f1",
+            "accent2": "#a855f7",
+            "aura": "delizo-1-aura.webp"
+        }
     },
     {
         "name": "Falcon Marketing",
         "description": "Site vitrine pour une agence de recrutement de commerciaux.",
-        "tags": ["Marketing", "Next.js"],
+        "tags": [
+            "Marketing",
+            "Next.js"
+        ],
         "badge": "Freelance",
-        "image": "falcon-marketing-1.png",
-        "link": "/project/falcon-marketing"
+        "image": "falcon-marketing-1-card.webp",
+        "link": "/project/falcon-marketing",
+        "visual": {
+            "url": "falconmarketing.fr",
+            "accent": "#f59e0b",
+            "accent2": "#fb923c",
+            "aura": "falcon-marketing-1-aura.webp"
+        }
     },
     {
         "name": "MyCarz",
         "description": "Site vitrine pour un garage automobile de Roubaix.",
-        "tags": ["Automobile", "Next.js"],
+        "tags": [
+            "Automobile",
+            "Next.js"
+        ],
         "badge": "Freelance",
-        "image": "mycarz-1.png",
-        "link": "/project/mycarz"
+        "image": "mycarz-1-card.webp",
+        "link": "/project/mycarz",
+        "visual": {
+            "url": "mycarz.fr",
+            "accent": "#2563eb",
+            "accent2": "#38bdf8",
+            "aura": "mycarz-1-aura.webp"
+        }
     },
     {
         "name": "E-Taxi",
         "description": "Plateforme de réservation de taxis dans le Nord.",
-        "tags": ["Réservation", "Next.js"],
+        "tags": [
+            "Réservation",
+            "Next.js"
+        ],
         "badge": "Freelance",
-        "image": "e-taxi.png",
-        "link": "/project/e-taxi"
+        "image": "e-taxi-card.webp",
+        "link": "/project/e-taxi",
+        "visual": {
+            "url": "e-taxi-lille.fr",
+            "accent": "#f5b301",
+            "accent2": "#fbbf24",
+            "aura": "e-taxi-aura.webp"
+        }
     },
     {
         "name": "Drivetty",
         "description": "Marketplace automobile entre particuliers (C2C).",
-        "tags": ["Marketplace", "Spring Boot", "Angular"],
+        "tags": [
+            "Marketplace",
+            "Spring Boot",
+            "Angular"
+        ],
         "badge": "Projet perso",
-        "image": "drivetty.png",
-        "link": "/project/drivetty"
+        "image": "drivetty-card.webp",
+        "link": "/project/drivetty",
+        "visual": {
+            "url": "drivetty.netlify.app",
+            "accent": "#3b28cc",
+            "accent2": "#7c5cff",
+            "aura": "drivetty-aura.webp"
+        }
     },
     {
         "name": "Poke-Maniaque",
         "description": "Explorateur pour visualiser toutes les cartes Pokémon.",
-        "tags": ["Pokémon", "React"],
+        "tags": [
+            "Pokémon",
+            "React"
+        ],
         "badge": "Projet perso",
-        "image": "poke-maniaque.png",
-        "link": "/project/poke-maniaque"
+        "image": "poke-maniaque-card.webp",
+        "link": "/project/poke-maniaque",
+        "visual": {
+            "url": "poke-maniaque.netlify.app",
+            "accent": "#ee1515",
+            "accent2": "#ffcb05",
+            "aura": "poke-maniaque-aura.webp"
+        }
     },
     {
         "name": "AngryLLama",
         "description": "Site vitrine d'une collection de NFT que j'ai créée.",
-        "tags": ["NFT", "React"],
+        "tags": [
+            "NFT",
+            "React"
+        ],
         "badge": "Projet perso",
-        "image": "angryllama.png",
-        "link": "/project/angry-llama"
+        "image": "angryllama-card.webp",
+        "link": "/project/angry-llama",
+        "visual": {
+            "url": "angryllama.netlify.app",
+            "accent": "#7c3aed",
+            "accent2": "#22d3ee",
+            "aura": "angryllama-aura.webp"
+        }
     },
     {
         "name": "GothicVania",
         "description": "Jeu vidéo de type runner inspiré de l'univers Castlevania.",
-        "tags": ["Jeu vidéo", "C"],
+        "tags": [
+            "Jeu vidéo",
+            "C"
+        ],
         "badge": "Projet perso",
-        "image": "gothic-vania-1.png",
-        "link": "/project/my-castlevania"
+        "image": "gothic-vania-1-card.webp",
+        "link": "/project/my-castlevania",
+        "visual": {
+            "frame": "screen",
+            "label": "GothicVania — cemetery",
+            "accent": "#dc2626",
+            "accent2": "#c026d3",
+            "aura": "gothic-vania-1-aura.webp"
+        }
     },
     {
         "name": "OBarbeuc",
         "description": "Site de restaurant fictif, réalisé en école.",
-        "tags": ["Restaurant", "Django"],
+        "tags": [
+            "Restaurant",
+            "Django"
+        ],
         "badge": "Projet étudiant",
-        "image": "obarbeuc.png",
-        "link": "/project/obarbeuc"
+        "image": "obarbeuc-card.webp",
+        "link": "/project/obarbeuc",
+        "visual": {
+            "url": "obarbeuc — restaurant",
+            "accent": "#b91c1c",
+            "accent2": "#f43f5e",
+            "aura": "obarbeuc-aura.webp"
+        }
     }
 ]

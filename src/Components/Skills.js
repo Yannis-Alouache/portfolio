@@ -1,7 +1,5 @@
 import React from 'react'
 import { Stack, Layout, Wrench, Brain, PlugsConnected, PuzzlePiece, Compass, ClipboardText, ChatCircleText, TestTube, Fire } from '@phosphor-icons/react'
-import SectionHeader from './SectionHeader'
-import Reveal from './Reveal'
 import Skill from './Skill'
 import { useLanguage } from '../i18n/LanguageContext.js'
 
@@ -80,27 +78,35 @@ function Skills() {
   const { t } = useLanguage()
 
   return (
-    <section className='section' id='skills'>
-      <div className='container'>
-        <SectionHeader
-          title={t.skills.title}
-          sub={t.skills.sub}
-        />
-        <div className='skills-grid'>
+    <section className='caps' id='skills'>
+      <div className='shell'>
+        <div className='caps-head'>
+          <p className='eyebrow'>
+            <span className='eyebrow-line' />
+            {t.capabilities.kicker}
+          </p>
+          <h2 className='block-title'>
+            {t.capabilities.title}
+          </h2>
+          <p className='caps-note'>{t.capabilities.note}</p>
+        </div>
+
+        <div className='caps-rows'>
           {GROUPS.map((group, index) => (
-            <Reveal key={group.key} delay={index * 90}>
-              <div className={`skill-group ${group.ai ? 'ai-group' : ''}`}>
-                <h3 className='skill-group-title'>
-                  <span className='icon'><group.icon size={19} weight='duotone' /></span>
+            <div className={`caps-row ${group.ai ? 'is-ai' : ''}`} key={group.key}>
+              <div className='caps-label'>
+                <span className='caps-index'>{String(index + 1).padStart(2, '0')}</span>
+                <span className='caps-name'>
+                  <group.icon size={16} weight='regular' />
                   {t.skills.groups[group.key]}
-                </h3>
-                <div className='skill-chips'>
-                  {group.skills.map(skill => (
-                    <Skill key={skill.name} {...skill} />
-                  ))}
-                </div>
+                </span>
               </div>
-            </Reveal>
+              <div className='caps-pills'>
+                {group.skills.map(skill => (
+                  <Skill key={skill.name} {...skill} />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </div>

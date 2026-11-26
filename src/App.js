@@ -18,15 +18,15 @@ function ScrollToTop() {
 }
 
 function App() {
-  let projectPokeManiaque = projects[3]
-  let projectDrivetty = projects[4]
-  let projectDetailAngryLlama = projects[0]
-  let projectETaxi = projects[5]
-  let projectFalconMarketing = projects[6]
-  let projectMyCarz = projects[7]
-  let projectMyCastleVania = projects[1]
-  let projectObarbeuc = projects[2]
-  let projectDelizo = projects[8]
+  const projectPokeManiaque = projects[3]
+  const projectDrivetty = projects[4]
+  const projectDetailAngryLlama = projects[0]
+  const projectETaxi = projects[5]
+  const projectFalconMarketing = projects[6]
+  const projectMyCarz = projects[7]
+  const projectMyCastleVania = projects[1]
+  const projectObarbeuc = projects[2]
+  const projectDelizo = projects[8]
 
   return (
     <LanguageProvider>

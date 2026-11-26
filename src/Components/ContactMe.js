@@ -1,9 +1,8 @@
 import React, { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
-import { EnvelopeSimple, LinkedinLogo, GithubLogo, FilePdf, ArrowRight } from '@phosphor-icons/react'
-import Reveal from './Reveal'
+import { ArrowRight, ArrowUpRight, Check, CopySimple, FilePdf, GithubLogo, LinkedinLogo } from '@phosphor-icons/react'
 import { useLanguage } from '../i18n/LanguageContext.js'
-import resume from '../Assets/Pdf/CV.pdf'
+import { useResume } from '../i18n/resume.js'
 
 const FIELDS = [
   { name: 'lastName' },
@@ -12,14 +11,28 @@ const FIELDS = [
   { name: 'phone', type: 'tel' },
 ]
 
+const EMAIL = 'yannisalouache@gmail.com'
+
 function ContactMe() {
   const { t } = useLanguage()
+  const resume = useResume()
   const form = useRef(null)
   const [sending, setSending] = useState(false)
   const [status, setStatus] = useState(null)
   const [errorField, setErrorField] = useState('')
+  const [copied, setCopied] = useState(false)
 
-  const sendEmail = (e) => {
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      window.setTimeout(() => setCopied(false), 1800)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
+  }
+
+  const sendEmail = e => {
     e.preventDefault()
     const values = Object.fromEntries(new FormData(form.current).entries())
 
@@ -69,7 +82,7 @@ function ContactMe() {
         setStatus({ type: 'success', text: t.contact.success })
         form.current.reset()
       })
-      .catch((error) => {
+      .catch(error => {
         console.error(error)
         setSending(false)
         setStatus({ type: 'error', text: t.contact.errors.send })
@@ -77,85 +90,87 @@ function ContactMe() {
   }
 
   return (
-    <section className='section' id='contact'>
-      <div className='container'>
-        <div className='contact-grid'>
-          <Reveal>
-            <h2 className='section-title'>
-              {t.contact.title}
-            </h2>
-            <p className='contact-text'>{t.contact.text}</p>
+    <section className='contact' id='contact'>
+      <div className='shell'>
+        <header className='contact-head'>
+          <p className='eyebrow'>
+            <span className='eyebrow-line' />
+            Contact
+          </p>
+          <h2 className='contact-title'>
+            {t.contact.title.replace(/\.$/, '')}
+            <em>.</em>
+          </h2>
+          <p className='contact-text'>{t.contact.text}</p>
 
-            <a className='contact-mail' href='mailto:yannisalouache@gmail.com'>
-              <EnvelopeSimple size={17} weight='bold' /> yannisalouache@gmail.com
-            </a>
-
-            <div className='socials'>
-              <a
-                className='social-btn'
-                href='https://www.linkedin.com/in/yannis-alouache/'
-                target='_blank'
-                rel='noreferrer'
-                aria-label='LinkedIn'
-              >
-                <LinkedinLogo size={19} weight='duotone' />
+          <div className='contact-direct'>
+            <p className='mini-kicker'>{t.contact.direct}</p>
+            <div className='mail-row'>
+              <a className='mail-link' href={`mailto:${EMAIL}`}>
+                {EMAIL}
               </a>
-              <a
-                className='social-btn'
-                href='https://github.com/Yannis-Alouache'
-                target='_blank'
-                rel='noreferrer'
-                aria-label='GitHub'
-              >
-                <GithubLogo size={19} weight='duotone' />
-              </a>
-              <a
-                className='social-btn'
-                href={resume}
-                target='_blank'
-                rel='noreferrer'
-                aria-label={t.contact.cvAria}
-              >
-                <FilePdf size={19} weight='duotone' />
-              </a>
+              <button type='button' className='copy-btn' onClick={copyEmail}>
+                {copied ? <Check size={13} weight='bold' /> : <CopySimple size={13} weight='bold' />}
+                {copied ? t.contact.copied : t.contact.copy}
+              </button>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={110}>
-            <form ref={form} className='contact-form' onSubmit={sendEmail} noValidate>
-              {FIELDS.map(field => (
-                <div key={field.name} className={`field ${errorField === field.name ? 'error' : ''}`}>
-                  <label htmlFor={`contact-${field.name}`}>{t.contact.fields[field.name]}</label>
-                  <input id={`contact-${field.name}`} name={field.name} type={field.type || 'text'} />
-                  {errorField === field.name && status && (
-                    <span className='field-error'>{status.text}</span>
-                  )}
-                </div>
-              ))}
+          <div className='socials'>
+            <a
+              className='social-tile'
+              href='https://www.linkedin.com/in/yannis-alouache/'
+              target='_blank'
+              rel='noreferrer'
+            >
+              <LinkedinLogo size={18} weight='regular' />
+              LinkedIn
+              <ArrowUpRight size={13} weight='bold' />
+            </a>
+            <a className='social-tile' href='https://github.com/Yannis-Alouache' target='_blank' rel='noreferrer'>
+              <GithubLogo size={18} weight='regular' />
+              GitHub
+              <ArrowUpRight size={13} weight='bold' />
+            </a>
+            <a className='social-tile' href={resume} target='_blank' rel='noreferrer' aria-label={t.contact.cvAria}>
+              <FilePdf size={18} weight='regular' />
+              CV
+              <ArrowUpRight size={13} weight='bold' />
+            </a>
+          </div>
+        </header>
 
-              <div className={`field full ${errorField === 'message' ? 'error' : ''}`}>
-                <label htmlFor='contact-message'>{t.contact.fields.message}</label>
-                <textarea id='contact-message' name='message' rows={5} />
-                {errorField === 'message' && status && (
-                  <span className='field-error'>{status.text}</span>
-                )}
+        <form ref={form} className='contact-form' onSubmit={sendEmail} noValidate>
+          <div className='form-grid'>
+            {FIELDS.map(field => (
+              <div key={field.name} className={`field ${errorField === field.name ? 'has-error' : ''}`}>
+                <label htmlFor={`contact-${field.name}`}>{t.contact.fields[field.name]}</label>
+                <input id={`contact-${field.name}`} name={field.name} type={field.type || 'text'} autoComplete='off' />
+                {errorField === field.name && status && <span className='field-error'>{status.text}</span>}
               </div>
+            ))}
 
-              <div className='form-footer'>
-                <button type='submit' className='btn btn-primary' disabled={sending}>
-                  {sending ? <span className='spinner' /> : (
-                    <>
-                      {t.contact.submit} <span className='arrow'><ArrowRight size={16} weight='bold' /></span>
-                    </>
-                  )}
-                </button>
-                {status && !errorField && (
-                  <span className={`form-status ${status.type}`}>{status.text}</span>
-                )}
-              </div>
-            </form>
-          </Reveal>
-        </div>
+            <div className={`field is-full ${errorField === 'message' ? 'has-error' : ''}`}>
+              <label htmlFor='contact-message'>{t.contact.fields.message}</label>
+              <textarea id='contact-message' name='message' rows={4} />
+              {errorField === 'message' && status && <span className='field-error'>{status.text}</span>}
+            </div>
+          </div>
+
+          <div className='form-footer'>
+            <button type='submit' className='pill pill-solid' disabled={sending}>
+              {sending ? (
+                <span className='spinner' />
+              ) : (
+                <>
+                  {t.contact.submit}
+                  <ArrowRight size={15} weight='bold' />
+                </>
+              )}
+            </button>
+            {status && !errorField && <span className={`form-status ${status.type}`}>{status.text}</span>}
+          </div>
+        </form>
       </div>
     </section>
   )

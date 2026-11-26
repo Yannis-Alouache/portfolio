@@ -1,9 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Link as ScrollLink } from 'react-scroll'
-import { X } from '@phosphor-icons/react'
+import { ArrowUpRight, X } from '@phosphor-icons/react'
 import { useLanguage } from '../i18n/LanguageContext.js'
-import mainLogo from '../Assets/Images/logo.png'
 
 function LangSwitch() {
   const { lang, setLang, t } = useLanguage()
@@ -37,14 +36,15 @@ function Navbar() {
   const { t } = useLanguage()
 
   const navItems = [
+    { label: t.nav.about, to: 'about' },
     { label: t.nav.skills, to: 'skills' },
-    { label: t.nav.ai, to: 'ia' },
     { label: t.nav.projects, to: 'projects' },
+    { label: t.nav.ai, to: 'ia' },
   ]
 
   const mobileNavItems = [...navItems, { label: t.nav.contactCta, to: 'contact' }]
 
-  const scrollProps = { spy: true, smooth: true, offset: -80, duration: 600 }
+  const scrollProps = { spy: true, smooth: true, offset: -96, duration: 640 }
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''
@@ -56,32 +56,31 @@ function Navbar() {
   return (
     <>
       <header className='nav-shell'>
-        <nav className='container nav'>
-          <a href='/' className='nav-brand'>
-            <img className='nav-logo' alt='Logo Yannis Alouache' src={mainLogo} />
-            Yannis Alouache
-          </a>
-
-          <div className='nav-links'>
-            {isHome && navItems.map(item => (
-              <ScrollLink key={item.to} className='nav-link' to={item.to} activeClass='active' {...scrollProps}>
-                {item.label}
-              </ScrollLink>
-            ))}
-            {!isHome && <a className='nav-link' href='/'>{t.nav.home}</a>}
-            <a className='nav-link' href='https://github.com/Yannis-Alouache' target='_blank' rel='noreferrer'>
-              GitHub
-            </a>
-            {isHome && (
-              <ScrollLink className='btn btn-primary btn-sm nav-cta' to='contact' {...scrollProps}>
-                {t.nav.contactCta}
-              </ScrollLink>
-            )}
+        <nav className='nav-pill'>
+          <div className='nav-left'>
             <LangSwitch />
           </div>
 
+          <div className='nav-links'>
+            {!isHome && (
+              <a className='nav-link' href='/'>
+                {t.nav.home}
+              </a>
+            )}
+          </div>
+
+          <div className='nav-tail'>
+            {isHome && (
+              <ScrollLink className='nav-cta' to='contact' {...scrollProps}>
+                {t.nav.contactCta}
+                <ArrowUpRight size={14} weight='bold' />
+              </ScrollLink>
+            )}
+          </div>
+
           <button className='nav-burger' onClick={() => setOpen(true)} aria-label={t.nav.openMenu}>
-            <span /><span /><span />
+            <span />
+            <span />
           </button>
         </nav>
       </header>
@@ -91,35 +90,42 @@ function Navbar() {
           <div className='drawer-backdrop' onClick={() => setOpen(false)} />
           <div className='mobile-drawer' role='dialog' aria-label={t.nav.navDialog}>
             <div className='mobile-head'>
-              <span className='nav-brand'>
-                <img className='nav-logo' alt='' src={mainLogo} />
-                {t.nav.menu}
-              </span>
               <button className='mobile-close' onClick={() => setOpen(false)} aria-label={t.nav.closeMenu}>
-                <X size={20} weight='bold' />
+                <X size={18} weight='bold' />
               </button>
             </div>
-            {isHome && mobileNavItems.map(item => (
-              <ScrollLink
-                key={item.to}
-                className='mobile-link'
-                to={item.to}
-                smooth
-                offset={-80}
-                duration={600}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </ScrollLink>
-            ))}
-            {!isHome && <a className='mobile-link' href='/'>{t.nav.home}</a>}
-            <a className='mobile-link' href='https://github.com/Yannis-Alouache' target='_blank' rel='noreferrer'>
-              GitHub
-            </a>
-            <a className='mobile-link' href='https://www.linkedin.com/in/yannis-alouache/' target='_blank' rel='noreferrer'>
-              LinkedIn
-            </a>
-            <div className='mobile-lang'>
+
+            <div className='mobile-links'>
+              {isHome &&
+                mobileNavItems.map((item, index) => (
+                  <ScrollLink
+                    key={item.to}
+                    className='mobile-link'
+                    to={item.to}
+                    smooth
+                    offset={-96}
+                    duration={640}
+                    onClick={() => setOpen(false)}
+                  >
+                    <span className='mobile-index'>{String(index + 1).padStart(2, '0')}</span>
+                    {item.label}
+                  </ScrollLink>
+                ))}
+              {!isHome && (
+                <a className='mobile-link' href='/'>
+                  <span className='mobile-index'>01</span>
+                  {t.nav.home}
+                </a>
+              )}
+            </div>
+
+            <div className='mobile-foot'>
+              <a href='https://www.linkedin.com/in/yannis-alouache/' target='_blank' rel='noreferrer'>
+                LinkedIn
+              </a>
+              <a href='https://github.com/Yannis-Alouache' target='_blank' rel='noreferrer'>
+                GitHub
+              </a>
               <LangSwitch />
             </div>
           </div>
