@@ -24,7 +24,6 @@ export const translations = {
       cta: 'Vas-y, clique',
     },
     about: {
-      kicker: 'Profil',
       title: 'Du back-end solide, des interfaces qui',
       titleEm: 'respirent.',
       p1: "Je m'appelle Yannis. Développeur full-stack à Lille, je penche nettement côté back-end : les architectures qui tiennent, les tests qui rassurent, le code qu'on peut reprendre dans six mois sans jurer.",
@@ -41,15 +40,12 @@ export const translations = {
       cta: 'Discutons de votre projet',
     },
     work: {
-      kicker: 'Travaux',
       titleMain: 'Projets',
       titleEm: 'sélectionnés',
       all: 'Tous',
-      count: 'projets',
       hint: 'Cliquez pour ouvrir l’étude de cas',
     },
     capabilities: {
-      kicker: 'Boîte à outils',
       title: 'Ce que je sais faire',
       note: "Quatre familles d'outils, un même réflexe : choisir la simplicité qui tiendra dans le temps.",
     },
@@ -77,7 +73,6 @@ export const translations = {
       },
     },
     ai: {
-      kicker: 'Méthode',
       title: "L'IA dans ma façon de travailler",
       sub: 'Claude Code fait partie de mon outillage quotidien, encadré par des méthodes qui garantissent la qualité de ce qui est produit.',
       steps: [
@@ -196,7 +191,6 @@ export const translations = {
       cta: 'Go on, click',
     },
     about: {
-      kicker: 'Profile',
       title: 'Solid back-end, interfaces that',
       titleEm: 'breathe.',
       p1: "I'm Yannis. A full-stack developer in Lille, leaning decidedly back-end: architectures that hold, tests that reassure, code you can pick up six months later without swearing.",
@@ -213,15 +207,12 @@ export const translations = {
       cta: "Let's talk about your project",
     },
     work: {
-      kicker: 'Work',
       titleMain: 'Selected',
       titleEm: 'projects',
       all: 'All',
-      count: 'projects',
       hint: 'Click to open the case study',
     },
     capabilities: {
-      kicker: 'Toolbox',
       title: 'What I do',
       note: 'Four families of tools, one reflex: pick the simple thing that will hold up over time.',
     },
@@ -249,7 +240,6 @@ export const translations = {
       },
     },
     ai: {
-      kicker: 'Method',
       title: 'AI in my workflow',
       sub: 'Claude Code is part of my daily tooling, framed by methods that guarantee the quality of what gets shipped.',
       steps: [

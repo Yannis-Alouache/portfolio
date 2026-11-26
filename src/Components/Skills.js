@@ -81,10 +81,6 @@ function Skills() {
     <section className='caps' id='skills'>
       <div className='shell'>
         <div className='caps-head'>
-          <p className='eyebrow'>
-            <span className='eyebrow-line' />
-            {t.capabilities.kicker}
-          </p>
           <h2 className='block-title'>
             {t.capabilities.title}
           </h2>

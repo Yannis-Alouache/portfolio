@@ -13,10 +13,6 @@ function About() {
     <section className='about' id='about'>
       <div className='shell'>
         <header className='block-head'>
-          <p className='eyebrow'>
-            <span className='eyebrow-line' />
-            {t.about.kicker}
-          </p>
           <h2 className='block-title'>
             {t.about.title} <em>{t.about.titleEm}</em>
           </h2>

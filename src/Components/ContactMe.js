@@ -93,10 +93,6 @@ function ContactMe() {
     <section className='contact' id='contact'>
       <div className='shell'>
         <header className='contact-head'>
-          <p className='eyebrow'>
-            <span className='eyebrow-line' />
-            Contact
-          </p>
           <h2 className='contact-title'>
             {t.contact.title.replace(/\.$/, '')}
             <em>.</em>

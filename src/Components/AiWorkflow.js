@@ -74,10 +74,6 @@ function AiWorkflow() {
     <section className='beliefs' id='ia'>
       <div className='shell'>
         <header className='beliefs-head'>
-          <p className='eyebrow eyebrow-dark'>
-            <span className='eyebrow-line' />
-            {t.ai.kicker}
-          </p>
           <h2 className='beliefs-title'>
             {t.ai.title}
           </h2>

@@ -36,13 +36,6 @@ function Projects() {
       <div className='shell'>
         <header className='work-head'>
           <div>
-            <p className='eyebrow'>
-              <span className='eyebrow-line' />
-              {t.work.kicker}
-              <span className='eyebrow-count'>
-                {String(projects.length).padStart(2, '0')} {t.work.count}
-              </span>
-            </p>
             <h2 className='block-title'>
               {t.work.titleMain}
               <em>{t.work.titleEm}</em>
