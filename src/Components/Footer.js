@@ -11,7 +11,6 @@ function Footer() {
     <footer className='site-footer'>
       <div className='shell footer-top'>
         <div className='footer-brand'>
-          <span className='brand-mark'>Y</span>
           <p className='footer-name'>Yannis Alouache</p>
           <p className='footer-note'>{t.footer.note}</p>
         </div>
