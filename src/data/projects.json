@@ -15,7 +15,8 @@
             "accent": "#6366f1",
             "accent2": "#a855f7",
             "aura": "delizo-1-aura.webp"
-        }
+        },
+        "thumb": "delizo-1-card-thumb.webp"
     },
     {
         "name": "Falcon Marketing",
@@ -32,7 +33,8 @@
             "accent": "#f59e0b",
             "accent2": "#fb923c",
             "aura": "falcon-marketing-1-aura.webp"
-        }
+        },
+        "thumb": "falcon-marketing-1-card-thumb.webp"
     },
     {
         "name": "MyCarz",
@@ -49,7 +51,8 @@
             "accent": "#2563eb",
             "accent2": "#38bdf8",
             "aura": "mycarz-1-aura.webp"
-        }
+        },
+        "thumb": "mycarz-1-card-thumb.webp"
     },
     {
         "name": "E-Taxi",
@@ -66,7 +69,8 @@
             "accent": "#f5b301",
             "accent2": "#fbbf24",
             "aura": "e-taxi-aura.webp"
-        }
+        },
+        "thumb": "e-taxi-card-thumb.webp"
     },
     {
         "name": "Drivetty",
@@ -84,7 +88,8 @@
             "accent": "#3b28cc",
             "accent2": "#7c5cff",
             "aura": "drivetty-aura.webp"
-        }
+        },
+        "thumb": "drivetty-card-thumb.webp"
     },
     {
         "name": "Poke-Maniaque",
@@ -101,7 +106,8 @@
             "accent": "#ee1515",
             "accent2": "#ffcb05",
             "aura": "poke-maniaque-aura.webp"
-        }
+        },
+        "thumb": "poke-maniaque-card-thumb.webp"
     },
     {
         "name": "AngryLLama",
@@ -118,7 +124,8 @@
             "accent": "#7c3aed",
             "accent2": "#22d3ee",
             "aura": "angryllama-aura.webp"
-        }
+        },
+        "thumb": "angryllama-card-thumb.webp"
     },
     {
         "name": "GothicVania",
@@ -136,7 +143,8 @@
             "accent": "#dc2626",
             "accent2": "#c026d3",
             "aura": "gothic-vania-1-aura.webp"
-        }
+        },
+        "thumb": "gothic-vania-1-card-thumb.webp"
     },
     {
         "name": "OBarbeuc",
@@ -153,6 +161,7 @@
             "accent": "#b91c1c",
             "accent2": "#f43f5e",
             "aura": "obarbeuc-aura.webp"
-        }
+        },
+        "thumb": "obarbeuc-card-thumb.webp"
     }
 ]

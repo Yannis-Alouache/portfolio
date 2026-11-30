@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useCallback, useState } from 'react'
 import { Link as ScrollLink } from 'react-scroll'
 import { Link } from 'react-router-dom'
 import { ArrowRight, DownloadSimple } from '@phosphor-icons/react'
@@ -17,7 +17,9 @@ const ORBIT_CARDS = projects.map(project => ({
   id: project.name,
   title: project.name,
   meta: project.tags[0],
-  image: require('../Assets/Images/' + project.image),
+  // Vignette 640 px : les cartes de l'anneau font au plus 290 px de large.
+  // L'image d'origine (1400 px) reste réservée aux cartes projets.
+  image: require('../Assets/Images/' + (project.thumb || project.image)),
   href: project.link,
 }))
 
@@ -30,7 +32,11 @@ const ORBIT = Array.from(
   (_, index) => ORBIT_CARDS[index % ORBIT_CARDS.length]
 )
 
-function OrbitCard({ card, meta, onEnter, onLeave }) {
+/*
+ * Les cartes sont mémoïsées : survoler l'anneau ne rejoue plus le rendu des
+ * 54 cartes, seule la classe de pause du rotor change.
+ */
+const OrbitCard = React.memo(function OrbitCard({ card, meta, onEnter, onLeave }) {
   const hoverProps = { onMouseEnter: onEnter, onMouseLeave: onLeave }
 
   return (
@@ -50,13 +56,17 @@ function OrbitCard({ card, meta, onEnter, onLeave }) {
       </div>
     </Link>
   )
-}
+})
 
 function Herobanner() {
   const { t } = useLanguage()
   const resume = useResume()
   const [paused, setPaused] = useState(false)
   const [orbitRef, orbitInView] = useInView({ rootMargin: '160px 0px' })
+
+  // Callbacks stables : la mémoïsation des 54 cartes tient sur le survol.
+  const pauseOrbit = useCallback(() => setPaused(true), [])
+  const resumeOrbit = useCallback(() => setPaused(false), [])
 
   return (
     <section className='canvas' id='top'>
@@ -103,8 +113,8 @@ function Herobanner() {
               <OrbitCard
                 card={card}
                 meta={t.projects.tags[card.meta] ?? card.meta}
-                onEnter={() => setPaused(true)}
-                onLeave={() => setPaused(false)}
+                onEnter={pauseOrbit}
+                onLeave={resumeOrbit}
               />
             </div>
           ))}

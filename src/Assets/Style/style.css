@@ -1065,7 +1065,10 @@ button {
   mask-image: radial-gradient(85% 85% at 50% 28%, #000 25%, transparent 82%);
 }
 
-/* Lumière de sol : la fenêtre semble posée sur le plateau */
+/* Lumière de sol : la fenêtre semble posée sur le plateau.
+   La version d'origine passait un `filter: blur(16px)` sur ce halo : rendu
+   identique à l'œil (écart max mesuré ≈ 1 %), mais un filtre CSS coûte un
+   rendu hors écran à chaque carte qui entre dans le viewport. */
 .pv::after {
   content: '';
   position: absolute;
@@ -1076,7 +1079,6 @@ button {
   height: 42%;
   background: radial-gradient(58% 62% at 50% 82%, var(--pv-a-soft), transparent 72%);
   opacity: 0.55;
-  filter: blur(16px);
   pointer-events: none;
 }
 

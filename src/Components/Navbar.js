@@ -44,7 +44,7 @@ function Navbar() {
 
   const mobileNavItems = [...navItems, { label: t.nav.contactCta, to: 'contact' }]
 
-  const scrollProps = { spy: true, smooth: true, offset: -96, duration: 640 }
+  const scrollProps = { smooth: true, offset: -96, duration: 640 }
 
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : ''

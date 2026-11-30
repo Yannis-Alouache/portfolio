@@ -35,18 +35,57 @@ function Island() {
     [t]
   )
 
+  /**
+   * Positions des sections mémorisées à part : le scroll ne lit plus le layout
+   * (offsetTop/getBoundingClientRect) à chaque frame, ce qui évitait un recalcul
+   * de mise en page forcé par frame. On ne remesure que lorsque la page bouge
+   * vraiment (redimensionnement, chargement d'images, changement de langue).
+   */
+  const offsets = useRef(null)
+
   useEffect(() => {
+    const node = id => (id === 'top' ? null : document.getElementById(id))
+
+    const measureOffsets = () => {
+      const positions = {}
+      for (const section of sections) {
+        const el = node(section.id)
+        positions[section.id] = el ? el.getBoundingClientRect().top + window.scrollY : 0
+      }
+      offsets.current = positions
+    }
+
+    measureOffsets()
+
+    let resizeTimer = 0
+    const scheduleMeasure = () => {
+      window.clearTimeout(resizeTimer)
+      resizeTimer = window.setTimeout(measureOffsets, 120)
+    }
+
+    window.addEventListener('resize', scheduleMeasure)
+    window.addEventListener('load', measureOffsets)
+
+    // Le corps grandit quand une image ou une police arrive : on remesure
+    // une fois le calme revenu, sans jamais toucher au layout pendant le scroll.
+    let observer
+    if (typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(scheduleMeasure)
+      observer.observe(document.body)
+    }
+    if (document.fonts?.ready) document.fonts.ready.then(measureOffsets)
+
     let frame = 0
 
     const measure = () => {
       frame = 0
       const middle = window.scrollY + window.innerHeight * 0.42
+      const positions = offsets.current || {}
       let index = 0
       sections.forEach((section, position) => {
-        const node = document.getElementById(section.id)
-        if (node && node.offsetTop <= middle) index = position
+        if ((positions[section.id] ?? 0) <= middle) index = position
       })
-      setActive(index)
+      setActive(previous => (previous === index ? previous : index))
     }
 
     // Une mesure par frame au maximum, même sur un scroll rapide.
@@ -56,11 +95,13 @@ function Island() {
 
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
     return () => {
       if (frame) cancelAnimationFrame(frame)
+      window.clearTimeout(resizeTimer)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', scheduleMeasure)
+      window.removeEventListener('load', measureOffsets)
+      observer?.disconnect()
     }
   }, [sections])
 
@@ -86,7 +127,7 @@ function Island() {
   const goTo = index => {
     const target = sections[(index + sections.length) % sections.length]
     const node = target.id === 'top' ? null : document.getElementById(target.id)
-    const top = node ? node.offsetTop : 0
+    const top = node ? node.getBoundingClientRect().top + window.scrollY : 0
 
     // Étincelles + regard qui suit le saut
     setSparking(true)
